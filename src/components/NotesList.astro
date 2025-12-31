@@ -1,0 +1,53 @@
+---
+/**
+ * NotesList Component
+ * Renders notes grouped by month
+ */
+import NoteItem from './NoteItem.astro';
+
+interface NoteData {
+  id: string;
+  title: string;
+  pinned: boolean;
+  month: string;
+  shortDate: string;
+  preview: string;
+}
+
+interface Props {
+  notes: NoteData[];
+  activeNoteId?: string;
+}
+
+const { notes, activeNoteId } = Astro.props;
+
+// Group notes by month
+const groupedNotes = notes.reduce((acc, note) => {
+  if (!acc[note.month]) {
+    acc[note.month] = [];
+  }
+  acc[note.month].push(note);
+  return acc;
+}, {} as Record<string, NoteData[]>);
+
+// Get months in order they appear (maintains sorted order)
+const months = Object.keys(groupedNotes);
+---
+<nav class="notes-wrap" id="notesWrap" aria-label="Notes list">
+  {months.map((month) => (
+    <div class="month-group" data-month={month}>
+      <div class="month-label">{month}</div>
+      <div class="month-divider"></div>
+      {groupedNotes[month].map((note) => (
+        <NoteItem
+          id={note.id}
+          title={note.title}
+          pinned={note.pinned}
+          shortDate={note.shortDate}
+          preview={note.preview}
+          isActive={note.id === activeNoteId}
+        />
+      ))}
+    </div>
+  ))}
+</nav>

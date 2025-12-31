@@ -1,0 +1,50 @@
+---
+/**
+ * RetroTerminal Component
+ * Grandiose animated ASCII art retro computer terminal
+ * Features: CRT monitor, blinking cursor, scan lines, typing effect, glowing screen
+ */
+---
+<div class="retro-terminal">
+  <pre class="terminal-art"><span class="monitor-frame">        ╔══════════════════════════════════════════════════════╗
+        ║                                                        ║</span>
+<span class="screen">        ║   <span class="screen-content"><span class="scan-line"></span>┌────────────────────────────────────────────┐   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="prompt">C:\USERS\DAN></span> <span class="cmd">welcome.exe</span>              </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">                                          </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="ascii-logo line1">██╗    ██╗███████╗██╗      ██████╗</span>     </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="ascii-logo line2">██║    ██║██╔════╝██║     ██╔════╝</span>     </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="ascii-logo line3">██║ █╗ ██║█████╗  ██║     ██║</span>          </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="ascii-logo line4">██║███╗██║██╔══╝  ██║     ██║</span>          </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="ascii-logo line5">╚███╔███╔╝███████╗███████╗╚██████╗</span>     </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="ascii-logo line6"> ╚══╝╚══╝ ╚══════╝╚══════╝ ╚═════╝</span>     </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">                                          </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="status-line">> SYSTEM STATUS: <span class="status-ok">ONLINE</span></span>                </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="status-line">> LOADING PORTFOLIO<span class="loading-dots">...</span></span>                 </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="progress-bar">[<span class="progress-fill">████████████████</span><span class="progress-empty">░░░░</span>]</span> <span class="progress-pct">80%</span>       </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">  <span class="cursor-line">> <span class="cursor">_</span></span>                                   </span>│   </span>║
+        ║   <span class="screen-content">│<span class="screen-text">                                          </span>│   </span>║
+        ║   <span class="screen-content">└────────────────────────────────────────────┘   </span>║</span>
+<span class="monitor-frame">        ║                                                        ║
+        ╠════════════════════════════════════════════════════════╣
+        ║   <span class="pwr-led">●</span> PWR          <span class="brand">══ RETRO-TERM 3000 ══</span>          ║
+        ╚════════════════════════════════════════════════════════╝</span>
+<span class="keyboard">                ┌────────────────────────────────────────┐
+                │  <span class="key k1">ESC</span> <span class="key k2">F1</span> <span class="key k3">F2</span> <span class="key k4">F3</span> <span class="key k5">F4</span> <span class="key k6">F5</span> <span class="key k7">F6</span> <span class="key k8">F7</span> <span class="key k9">F8</span>  │
+                │  ┌──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬────┐  │
+                │  │<span class="key">1</span> │<span class="key">2</span> │<span class="key">3</span> │<span class="key">4</span> │<span class="key">5</span> │<span class="key">6</span> │<span class="key">7</span> │<span class="key">8</span> │<span class="key">9</span> │<span class="key">0</span> │ <span class="key">←</span> │  │
+                │  ├──┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬───┤  │
+                │  │ <span class="key">Q</span> │<span class="key">W</span> │<span class="key">E</span> │<span class="key">R</span> │<span class="key">T</span> │<span class="key">Y</span> │<span class="key">U</span> │<span class="key">I</span> │<span class="key">O</span> │<span class="key">P</span> │   │  │
+                │  ├───┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬──┤  │
+                │  │ <span class="key">A</span>  │<span class="key">S</span> │<span class="key">D</span> │<span class="key">F</span> │<span class="key">G</span> │<span class="key">H</span> │<span class="key">J</span> │<span class="key">K</span> │<span class="key">L</span> │<span class="key">;</span> │<span class="key">⏎</span> │  │
+                │  ├────┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴┬─┴──┴──┤  │
+                │  │ <span class="key">Z</span>   │<span class="key">X</span> │<span class="key">C</span> │<span class="key">V</span> │<span class="key">B</span> │<span class="key">N</span> │<span class="key">M</span> │<span class="key">,</span> │ <span class="key">SHIFT</span> │  │
+                │  ├─────┴──┴──┴──┴──┴──┴──┴──┴───────┤  │
+                │  │          <span class="spacebar">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</span>          │  │
+                │  └──────────────────────────────────┘  │
+                └────────────────────────────────────────┘</span>
+<span class="desk-items">        <span class="floppy">┌─────┐</span>              <span class="coffee">   ) )  )</span>
+        <span class="floppy">│<span class="floppy-label">NOTES</span>│</span>              <span class="coffee">  ( ( ( </span>
+        <span class="floppy">│ ░▓░ │</span>              <span class="coffee">  ┌─────┐</span>
+        <span class="floppy">│ ▓▓▓ │</span>              <span class="coffee">  │     │)</span>
+        <span class="floppy">└─────┘</span>              <span class="coffee">  └─────┘</span></span></pre>
+</div>

@@ -1,0 +1,54 @@
+---
+/**
+ * SpotlightChat Component
+ * Raycast/Spotlight-style AI chat overlay
+ * Opens with Cmd+K, mock AI responses for now
+ */
+import knowledge from '../data/knowledge.json';
+
+// Serialize knowledge for client-side use
+const knowledgeData = JSON.stringify(knowledge);
+---
+
+<div class="spotlight-overlay" id="spotlightOverlay">
+  <div class="spotlight-backdrop" id="spotlightBackdrop"></div>
+  <div class="spotlight-container">
+    <div class="spotlight-header">
+      <div class="spotlight-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <input
+        type="text"
+        class="spotlight-input"
+        id="spotlightInput"
+        placeholder="Ask me about Dan..."
+        autocomplete="off"
+      />
+      <div class="spotlight-hint">
+        <kbd>esc</kbd> to close
+      </div>
+    </div>
+
+    <div class="spotlight-messages" id="spotlightMessages">
+      <!-- Messages will be inserted here -->
+    </div>
+
+    <div class="spotlight-footer">
+      <div class="spotlight-typing" id="spotlightTyping">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+      <div class="spotlight-branding">
+        AI Assistant <span class="spotlight-powered">powered by Dan's notes</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ knowledgeData }}>
+  window.KNOWLEDGE_DATA = JSON.parse(knowledgeData);
+</script>

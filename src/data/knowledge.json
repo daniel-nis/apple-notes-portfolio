@@ -1,0 +1,63 @@
+{
+  "profile": {
+    "name": "Dan",
+    "title": "Software Engineer",
+    "location": "San Diego, CA",
+    "education": "MS Computer Science, UT Austin (in progress)",
+    "currentRole": "Navy contractor building full-stack internal tools and automation systems",
+    "interests": ["Distributed Systems", "AI/ML", "System Design", "Investment Research"]
+  },
+  "skills": {
+    "languages": ["C#", "JavaScript", "TypeScript", "Python", "Go"],
+    "frontend": ["Vue.js", "React", "HTML/CSS", "Astro"],
+    "backend": ["ASP.NET", "Node.js", "SQL Server", "Azure"],
+    "specialties": ["RAG Architecture", "Vector Search", "Distributed Systems", "Internal Tooling"]
+  },
+  "experience": [
+    {
+      "title": "Navy Contractor - Software Engineer",
+      "description": "Building full-stack internal tools and automation systems for DoD environments",
+      "highlights": ["Built the Navy's first AI chatbot using RAG", "Deployed hiring portal across 11 Fleet Readiness Centers"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Navy AI Assistant",
+      "description": "An intelligent chatbot that helps personnel quickly find answers from vast documentation repositories using RAG architecture",
+      "tech": ["RAG", "Vector Search", "C#", "Azure"],
+      "impact": "First AI chatbot deployed in the Navy"
+    },
+    {
+      "name": "Fleet Hiring Portal",
+      "description": "A unified hiring platform with multi-tenant architecture deployed across 11 Fleet Readiness Centers",
+      "tech": ["Vue.js", "C#", "SQL Server", "Azure DevOps"],
+      "impact": "Streamlined HR workflows across multiple locations"
+    },
+    {
+      "name": "Raft Consensus Implementation",
+      "description": "Graduate coursework implementing the Raft distributed consensus algorithm with comprehensive testing",
+      "tech": ["Go", "Distributed Systems"],
+      "impact": "Deep understanding of consensus algorithms and concurrency"
+    }
+  ],
+  "goals": [
+    "Full-time SWE opportunities at Google or Meta",
+    "Interesting side projects and collaborations",
+    "Coffee chats about distributed systems & AI"
+  ],
+  "contact": {
+    "email": "dan@example.com",
+    "github": "https://github.com",
+    "linkedin": "https://linkedin.com"
+  },
+  "responses": {
+    "greeting": "Hi! I'm Dan's AI assistant. I can tell you about Dan's experience, projects, skills, or how to get in touch. What would you like to know?",
+    "experience": "Dan has been working as a Navy contractor, building full-stack internal tools and automation systems. His notable achievements include building the Navy's first AI chatbot using RAG architecture and deploying a hiring portal across 11 Fleet Readiness Centers. He's currently pursuing his MS in Computer Science at UT Austin.",
+    "skills": "Dan specializes in distributed systems and AI/ML. His tech stack includes C#, JavaScript/TypeScript, and Vue.js for frontend work. He has expertise in RAG architecture, vector search, and building enterprise-grade internal tools for constrained DoD environments.",
+    "projects": "Dan's key projects include: 1) Navy AI Assistant - the Navy's first AI chatbot using RAG to help personnel find answers from documentation. 2) Fleet Hiring Portal - a multi-tenant hiring platform deployed across 11 centers. 3) Raft Consensus Implementation - graduate coursework on distributed consensus algorithms.",
+    "contact": "You can reach Dan via email, GitHub, or LinkedIn. Check the 'Get in Touch' note for direct links. He's open to full-time SWE opportunities at Google/Meta, interesting collaborations, and coffee chats about distributed systems!",
+    "education": "Dan is pursuing his MS in Computer Science at UT Austin, focusing on distributed systems and AI/ML. His coursework has included implementing Raft consensus and studying NLP and theoretical foundations.",
+    "goals": "Dan is looking for full-time SWE opportunities at top tech companies like Google and Meta. He's also open to interesting side projects, collaborations, and conversations about distributed systems and AI infrastructure.",
+    "fallback": "I can help you learn about Dan's experience, skills, projects, education, or how to contact him. What interests you?"
+  }
+}

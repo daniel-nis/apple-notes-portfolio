@@ -1,0 +1,28 @@
+---
+title: "Get in Touch"
+pinned: false
+date: 2025-12-01T10:30:00
+preview: "Ways to reach me..."
+---
+import Checklist from '../../components/mdx/Checklist.astro';
+import ContactButtons from '../../components/mdx/ContactButtons.astro';
+import GrayText from '../../components/mdx/GrayText.astro';
+
+I love connecting with fellow engineers, collaborators, and anyone interested in the things I'm working on.
+
+<ContactButtons
+  email="dan@example.com"
+  github="https://github.com"
+  linkedin="https://linkedin.com"
+/>
+
+## Currently Open To
+
+<Checklist items={[
+  { text: "Full-time SWE opportunities (Google/Meta)", done: true },
+  { text: "Interesting side projects and collaborations", done: true },
+  { text: "Coffee chats about distributed systems & AI", done: true },
+  { text: "Consulting on internal tooling & automation", done: false }
+]} />
+
+<GrayText>Don't be a stranger—I try to respond to every message!</GrayText>

@@ -1,0 +1,31 @@
+---
+/**
+ * NoteItem Component
+ * Single note item in the sidebar
+ */
+import PinIcon from './PinIcon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  pinned: boolean;
+  shortDate: string;
+  preview: string;
+  isActive?: boolean;
+}
+
+const { id, title, pinned, shortDate, preview, isActive = false } = Astro.props;
+---
+<div
+  class={`note-item ${isActive ? 'active' : ''}`}
+  data-note-id={id}
+>
+  <div class="note-item-header">
+    {pinned && <PinIcon />}
+    <div class="note-item-title">{title}</div>
+  </div>
+  <div class="note-item-meta">
+    <span>{shortDate}</span>
+    <span class="note-item-preview">{preview}</span>
+  </div>
+</div>

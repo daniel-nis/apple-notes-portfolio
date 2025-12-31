@@ -1,0 +1,20 @@
+---
+/**
+ * NoteHeader Component
+ * Date and copy link button for note content
+ */
+import LinkIcon from './icons/LinkIcon.astro';
+
+interface Props {
+  fullDate: string;
+}
+
+const { fullDate } = Astro.props;
+---
+<div class="note-header">
+  <div class="note-date">{fullDate}</div>
+  <button class="copy-link-btn" id="copyLinkBtn">
+    <LinkIcon />
+    <span>Copy link</span>
+  </button>
+</div>

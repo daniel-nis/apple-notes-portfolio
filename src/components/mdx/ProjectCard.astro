@@ -1,0 +1,20 @@
+---
+/**
+ * ProjectCard Component
+ * Renders a card with title, description, and tech tags
+ */
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+const { title, description, tags } = Astro.props;
+---
+<div class="card">
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <div class="tags">
+    {tags.map((tag) => <span class="tag">{tag}</span>)}
+  </div>
+</div>

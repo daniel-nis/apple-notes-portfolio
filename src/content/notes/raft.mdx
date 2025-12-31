@@ -1,0 +1,32 @@
+---
+title: "Debugging Raft"
+pinned: false
+date: 2025-12-10T20:20:00
+preview: "Distributed systems..."
+---
+import Highlight from '../../components/mdx/Highlight.astro';
+import GrayText from '../../components/mdx/GrayText.astro';
+
+Distributed systems are humbling. My recent coursework involved implementing Raft consensus, and the gap between reading the paper and making it work is vast.
+
+## The Paper vs. Reality
+
+The Raft paper is beautifully written and "understandable" (as advertised). But implementation reveals edge cases the paper glosses over:
+
+- Timing is everything—and everything can go wrong
+- Log compaction sounds simple until you try it
+- Network partitions create scenarios you never imagined
+
+## What Worked
+
+Verbose logging at state transitions was essential. I also built a test harness that could replay specific failure scenarios deterministically.
+
+```go
+log.Printf("[%d] State: %v, Term: %d", rf.me, rf.state, rf.currentTerm)
+```
+
+## Key Takeaways
+
+Understanding <Highlight>happens-before relationships</Highlight> and being paranoid about concurrent state access were the biggest lessons.
+
+<GrayText>If you're implementing Raft, budget 3x the time you think you need. Then double it.</GrayText>

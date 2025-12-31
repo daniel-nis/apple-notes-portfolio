@@ -1,0 +1,30 @@
+---
+title: "Navy AI Chatbot"
+pinned: false
+date: 2025-12-15T14:30:00
+preview: "Building the first AI..."
+---
+import Highlight from '../../components/mdx/Highlight.astro';
+import ProjectCard from '../../components/mdx/ProjectCard.astro';
+
+One of my proudest achievements: building the <Highlight>Navy's first AI chatbot</Highlight> using RAG architecture.
+
+<ProjectCard
+  title="Navy AI Assistant"
+  description="An intelligent chatbot that helps personnel quickly find answers from vast documentation repositories."
+  tags={["RAG", "Vector Search", "C#", "Azure"]}
+/>
+
+## The Challenge
+
+DoD environments are notoriously constrained. No easy cloud APIs, strict security protocols, and a user base that needs reliable, accurate information fast.
+
+## The Solution
+
+I implemented a RAG pipeline that indexes internal documentation and retrieves relevant context before generating responses. The AI only answers based on verified, internal sources—no hallucinations allowed.
+
+## Lessons Learned
+
+- Embedding quality matters more than model size
+- User trust is earned through transparency
+- Simple UIs win in enterprise settings

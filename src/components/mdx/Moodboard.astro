@@ -1,0 +1,33 @@
+---
+/**
+ * Moodboard Component
+ * Displays a responsive grid of uniform square images
+ * Columns auto-adjust based on viewport width
+ */
+interface ImageItem {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  images: ImageItem[];
+  size?: 'small' | 'medium' | 'large';
+  gap?: number;
+}
+
+const { images, size = 'medium', gap = 8 } = Astro.props;
+
+const sizeMap = {
+  small: 120,
+  medium: 180,
+  large: 240,
+};
+const tileSize = sizeMap[size];
+---
+<div class="moodboard" style={`--tile-size: ${tileSize}px; --gap: ${gap}px;`}>
+  {images.map((img) => (
+    <div class="moodboard-tile">
+      <img src={img.src} alt={img.alt} loading="lazy" />
+    </div>
+  ))}
+</div>

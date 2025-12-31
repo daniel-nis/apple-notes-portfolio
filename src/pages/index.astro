@@ -1,0 +1,104 @@
+---
+/**
+ * Main Page
+ * Assembles all components and renders all notes
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import NoteContent from '../components/NoteContent.astro';
+
+// Get all notes from the content collection
+const allNotes = await getCollection('notes');
+
+// Sort notes: pinned first, then by date descending
+const sortedNotes = allNotes.sort((a, b) => {
+  if (a.data.pinned && !b.data.pinned) return -1;
+  if (!a.data.pinned && b.data.pinned) return 1;
+  return b.data.date.getTime() - a.data.date.getTime();
+});
+
+// Find the default note (welcome or first)
+const defaultNote = sortedNotes.find(n => n.slug === 'welcome') || sortedNotes[0];
+
+// Format date helper
+function formatDate(date: Date, format: 'short' | 'full'): string {
+  if (format === 'short') {
+    return date.toLocaleDateString('en-US', {
+      month: 'numeric',
+      day: 'numeric',
+      year: '2-digit'
+    });
+  }
+  const dateStr = date.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric'
+  });
+  const timeStr = date.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit'
+  });
+  return `${dateStr} at ${timeStr}`;
+}
+
+// Prepare notes data for sidebar
+const notesData = sortedNotes.map(note => ({
+  id: note.slug,
+  title: note.data.title,
+  pinned: note.data.pinned,
+  month: note.data.date.toLocaleDateString('en-US', { month: 'long' }),
+  shortDate: formatDate(note.data.date, 'short'),
+  fullDate: formatDate(note.data.date, 'full'),
+  preview: note.data.preview,
+}));
+
+// Render all notes
+const renderedNotes = await Promise.all(
+  sortedNotes.map(async (note) => {
+    const { Content } = await note.render();
+    return {
+      slug: note.slug,
+      title: note.data.title,
+      fullDate: formatDate(note.data.date, 'full'),
+      Content,
+    };
+  })
+);
+
+// Serialize notes data for client-side script
+const clientNotesData = JSON.stringify(notesData);
+---
+
+<BaseLayout>
+  <div class="app">
+    <Sidebar
+      notes={notesData}
+      noteCount={notesData.length}
+      activeNoteId={defaultNote.slug}
+    />
+
+    <main class="main">
+      <div class="content" id="contentArea">
+        {renderedNotes.map((note) => (
+          <NoteContent
+            id={note.slug}
+            title={note.title}
+            fullDate={note.fullDate}
+            isDefault={note.slug === defaultNote.slug}
+          >
+            <note.Content />
+          </NoteContent>
+        ))}
+      </div>
+      <footer class="site-footer">
+        Last updated December 2025
+      </footer>
+    </main>
+  </div>
+
+  <!-- Pass notes data to client-side script -->
+  <script define:vars={{ clientNotesData }}>
+    window.NOTES_DATA = JSON.parse(clientNotesData);
+  </script>
+</BaseLayout>

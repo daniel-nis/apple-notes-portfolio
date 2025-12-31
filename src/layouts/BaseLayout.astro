@@ -1,0 +1,55 @@
+---
+/**
+ * BaseLayout
+ * HTML shell with meta tags, CSS, and client script
+ */
+import '../styles/global.css';
+import SpotlightChat from '../components/SpotlightChat.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Dan's Notes | Software Engineer Portfolio",
+  description = "Personal portfolio and blog of Dan, a software engineer specializing in distributed systems, AI/ML, and full-stack development."
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta Tags -->
+  <title>{title}</title>
+  <meta name="title" content={title}>
+  <meta name="description" content={description}>
+  <meta name="author" content="Dan">
+  <meta name="keywords" content="software engineer, portfolio, distributed systems, AI, machine learning, full-stack developer, UT Austin">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dan.dev/">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content="https://dan.dev/og-image.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://dan.dev/">
+  <meta property="twitter:title" content={title}>
+  <meta property="twitter:description" content={description}>
+  <meta property="twitter:image" content="https://dan.dev/og-image.png">
+
+  <!-- Favicon (Notes-style yellow icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231E1E1E'/%3E%3Crect x='20' y='25' width='60' height='8' rx='4' fill='%23FFD60A'/%3E%3Crect x='20' y='42' width='45' height='6' rx='3' fill='%23666'/%3E%3Crect x='20' y='55' width='55' height='6' rx='3' fill='%23666'/%3E%3Crect x='20' y='68' width='35' height='6' rx='3' fill='%23666'/%3E%3C/svg%3E">
+</head>
+<body>
+  <slot />
+  <SpotlightChat />
+  <script src="../scripts/app.ts"></script>
+  <script src="../scripts/spotlight.ts"></script>
+</body>
+</html>

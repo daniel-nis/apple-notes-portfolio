@@ -1,0 +1,18 @@
+---
+/**
+ * SearchBox Component
+ * Search input with icon and keyboard shortcut hint
+ */
+import SearchIcon from './icons/SearchIcon.astro';
+---
+<div class="search-wrap">
+  <div class="search-box">
+    <SearchIcon />
+    <input
+      type="text"
+      placeholder="Search"
+      id="searchInput"
+      aria-label="Search notes"
+    />
+  </div>
+</div>

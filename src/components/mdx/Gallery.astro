@@ -1,0 +1,37 @@
+---
+/**
+ * Gallery Component
+ * Renders a responsive grid of images, styled like Apple Notes
+ */
+interface ImageItem {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  images: ImageItem[];
+  columns?: 2 | 3;
+}
+
+const { images, columns = 3 } = Astro.props;
+---
+<div
+  class="note-gallery"
+  style={`--gallery-columns: ${columns};`}
+>
+  {images.map((image) => (
+    <img src={image.src} alt={image.alt} loading="lazy" />
+  ))}
+</div>
+
+<style>
+  .note-gallery {
+    grid-template-columns: repeat(var(--gallery-columns, 3), 1fr);
+  }
+
+  @media (max-width: 600px) {
+    .note-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

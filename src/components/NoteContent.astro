@@ -1,0 +1,29 @@
+---
+/**
+ * NoteContent Component
+ * Wrapper for note content with title and body
+ */
+import NoteHeader from './NoteHeader.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  fullDate: string;
+  isDefault?: boolean;
+}
+
+const { id, title, fullDate, isDefault = false } = Astro.props;
+---
+<article
+  class="note-article"
+  data-note-id={id}
+  style={isDefault ? '' : 'display: none;'}
+>
+  <div class="note-content">
+    <NoteHeader fullDate={fullDate} />
+    <h1 class="note-title">{title}</h1>
+    <div class="note-body">
+      <slot />
+    </div>
+  </div>
+</article>

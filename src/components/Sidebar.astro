@@ -1,0 +1,42 @@
+---
+/**
+ * Sidebar Component
+ * Container for header, search, and notes list
+ */
+import GridIcon from './icons/GridIcon.astro';
+import SearchBox from './SearchBox.astro';
+import NotesList from './NotesList.astro';
+
+interface NoteData {
+  id: string;
+  title: string;
+  pinned: boolean;
+  month: string;
+  shortDate: string;
+  preview: string;
+}
+
+interface Props {
+  notes: NoteData[];
+  noteCount: number;
+  activeNoteId?: string;
+}
+
+const { notes, noteCount, activeNoteId } = Astro.props;
+---
+<aside class="sidebar">
+  <div class="sidebar-resize-handle" id="sidebarResizeHandle"></div>
+  <div class="sidebar-header">
+    <button class="sidebar-toggle" aria-label="Toggle sidebar">
+      <GridIcon />
+    </button>
+    <div class="sidebar-title-wrap">
+      <div class="sidebar-title">Notes</div>
+      <div class="sidebar-count" id="noteCount">{noteCount} note{noteCount !== 1 ? 's' : ''}</div>
+    </div>
+  </div>
+
+  <SearchBox />
+
+  <NotesList notes={notes} activeNoteId={activeNoteId} />
+</aside>

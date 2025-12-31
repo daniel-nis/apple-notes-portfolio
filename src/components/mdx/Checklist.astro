@@ -1,0 +1,19 @@
+---
+/**
+ * Checklist Component
+ * Renders a list with circular checkboxes
+ */
+interface Props {
+  items: Array<{ text: string; done: boolean }>;
+}
+
+const { items } = Astro.props;
+---
+<ul class="checklist">
+  {items.map((item) => (
+    <li>
+      <span class={`chk ${item.done ? 'done' : ''}`}></span>
+      <span>{item.text}</span>
+    </li>
+  ))}
+</ul>
